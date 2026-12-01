@@ -90,9 +90,9 @@ object Day14 : Solution<Day14In>() {
     val avg = randomPicks.average()
     val stddev = sqrt(randomPicks.map { (it - avg).pow(2) }.average())
 
-    // halt if we're off by more than 9 stddevs
+    // halt if we're off by more than 10 stddevs
     val tree = (1 until 1000000L).find {
-      entropy(step(normalized, dimen, it), dimen) < (avg - 9 * stddev)
+      entropy(step(normalized, dimen, it), dimen) < (avg - 10 * stddev)
     }
 
     return tree

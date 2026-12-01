@@ -115,7 +115,7 @@ object Day22 : Solution<Day22.Boss>() {
       weightFn = { it.mana }
     )
 
-    return g.shortestPath(start) { state -> state.boss.hp <= 0 }.first
+    return g.shortestPath(start, end = { state -> state.boss.hp <= 0 }).first
   }
 
   override fun part2(): Int {
@@ -138,6 +138,6 @@ object Day22 : Solution<Day22.Boss>() {
       weightFn = { it.mana }
     )
 
-    return g.shortestPath(start) { state -> state.boss.hp <= 0 && state.player.hp > -1 }.first
+    return g.shortestPath(start, end = { state -> state.boss.hp <= 0 && state.player.hp > -1 }).first
   }
 }

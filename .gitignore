@@ -5,6 +5,7 @@
 /.kotlin/
 *.iml
 */build/
-*/src/main/resources/day*.txt
+*/src/main/resources/day[0-9].txt
+*/src/main/resources/day[0-2][0-9].txt
 cookie.txt
 user-agent.txt

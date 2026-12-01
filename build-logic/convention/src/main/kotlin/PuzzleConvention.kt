@@ -27,7 +27,7 @@ class PuzzleConvention : Plugin<Project> {
       add("ksp", target.project(":parser-processor"))
     }
 
-    val jmhIncludes = target.properties["jmhFilter"]?.toString()
+    val jmhIncludes = target.findProperty("jmhFilter")?.toString()
 
     target.the<JmhParameters>().apply {
       warmup.set("2s")

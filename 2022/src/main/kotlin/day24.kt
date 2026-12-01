@@ -48,7 +48,7 @@ object Day24 : Solution<Pair<Day24.Context, List<Day24.Blizzard>>>() {
     val graph = makeGraph(ctx)
     val initialState = State(ctx.startPos, input.second)
 
-    return graph.shortestPath(initialState) { it.pos == ctx.endPos }.first
+    return graph.shortestPath(initialState, end = { it.pos == ctx.endPos }).first
   }
 
   override fun part2(input: Pair<Context, List<Blizzard>>): Int {
@@ -56,9 +56,9 @@ object Day24 : Solution<Pair<Day24.Context, List<Day24.Blizzard>>>() {
     val graph = makeGraph(ctx)
     val initialState = State(ctx.startPos, input.second)
 
-    val pt1 = graph.shortestPath(initialState) { it.pos == ctx.endPos }
-    val pt2 = graph.shortestPath(pt1.second.first().first) { it.pos == ctx.startPos }
-    val pt3 = graph.shortestPath(pt2.second.first().first) { it.pos == ctx.endPos }
+    val pt1 = graph.shortestPath(initialState, end = { it.pos == ctx.endPos })
+    val pt2 = graph.shortestPath(pt1.second.first().first, end = { it.pos == ctx.startPos })
+    val pt3 = graph.shortestPath(pt2.second.first().first, end = { it.pos == ctx.endPos })
 
     return pt1.first + pt2.first + pt3.first
   }

@@ -112,8 +112,8 @@ class Graph<Node : Any, Edge: Any>(
 
   fun shortestPath(
     start: Node,
-    heuristic: (Node) -> Int = { _ -> 0 },
     end: (Node) -> Boolean,
+    heuristic: (Node) -> Int = { _ -> 0 },
     maxCost: Int = Int.MAX_VALUE,
   ): Pair<Int, List<Pair<Node, Edge?>>> {
     val queue = PriorityQueue<Pair<Node, Int>>(compareBy { it.second })

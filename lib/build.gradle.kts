@@ -3,6 +3,6 @@ plugins {
 }
 
 dependencies {
-  implementation(rootProject.files("z3/com.microsoft.z3.jar"))
+  implementation(files(project.rootDir.resolve("z3/com.microsoft.z3.jar")))
   testImplementation(libs.bundles.test)
 }
