@@ -62,3 +62,7 @@ fun <Left, Right, R> String.cut(delimiter: String, p1: (String) -> Left, p2: (St
 
 fun String.toIntRange() = cut("-").toIntRange()
 fun String.toLongRange() = cut("-").toLongRange()
+
+fun <R : Comparable<R>> String.sortedBy(selector: (Char) -> R): String {
+  return toCharArray().sortedBy(selector).joinToString("")
+}

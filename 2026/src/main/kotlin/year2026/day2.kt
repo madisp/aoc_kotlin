@@ -2,6 +2,7 @@ package year2026
 
 import utils.Parser
 import utils.Solution
+import utils.sortedBy
 
 fun main() {
   Day2.run()
@@ -29,7 +30,6 @@ object Day2 : Solution<Day2In>() {
 
   override fun part2(): Int {
     val sortOrder = waypoints.drop(1).take(6).reversed()
-    val sortedInput = input.toCharArray().sortedBy { sortOrder.indexOf(it) }.joinToString("")
-    return programDist(sortedInput)
+    return programDist(input.sortedBy { sortOrder.indexOf(it) })
   }
 }
